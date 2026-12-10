@@ -1,5 +1,16 @@
 {
   "dependencies": {
-    "com.unity.modules.imgui": "1.0.0"
-  }
+    "com.unity.modules.imgui": "1.0.0",
+    "com.google.ads.mobile": "11.7.0",
+    "com.unity.ugui": "2.0.0"
+  },
+  "scopedRegistries": [
+    {
+      "scopes": [
+        "com.google"
+      ],
+      "url": "https://package.openupm.com",
+      "name": "Google"
+    }
+  ]
 }

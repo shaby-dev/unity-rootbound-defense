@@ -10,7 +10,28 @@ namespace RootboundDefense
         public int Health { get; private set; } = 5;
         public int Round { get; private set; }
         public bool Lost => Health == 0;
-        public bool Won => Round == 8 && !Lost;
+        public bool Won => Round >= 8 && !Lost && Array.TrueForAll(threats, threat => threat == 0);
+        public bool BonusAvailable => Round >= 4 && !Lost && !Won && !bonusClaimed;
+        private bool bonusClaimed;
+        private bool adBonusClaimed;
+        public bool AdBonusAvailable => Round >= 4 && !Lost && !Won && !adBonusClaimed;
+
+        public bool ClaimAdBonus()
+        {
+            if (!AdBonusAvailable) return false;
+            adBonusClaimed = true;
+            Nutrients += 3;
+            return true;
+        }
+
+        public bool ClaimBonus(bool repair)
+        {
+            if (!BonusAvailable) return false;
+            bonusClaimed = true;
+            if (repair) Health = Math.Min(5, Health + 2);
+            else Nutrients += 3;
+            return true;
+        }
 
         public bool Plant(int plot)
         {
@@ -24,7 +45,7 @@ namespace RootboundDefense
         {
             if (Lost || Won) return;
             Round++;
-            threats[0] += Round < 4 ? 1 : 2;
+            if (Round <= 8) threats[0] += Round < 4 ? 1 : 2;
             for (int i = 0; i < threats.Length; i++)
             {
                 int defeated = Math.Min(threats[i], towers[i]);
